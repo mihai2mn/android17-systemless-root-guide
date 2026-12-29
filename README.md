@@ -53,8 +53,10 @@ Instead of unlocking the bootloader or flashing a patched `boot.img`, root is ob
 > Kernel exploits directly manipulate live kernel memory. Wrong offsets or an incompatible CVE chain can trigger a kernel panic (reboot) or instability. Because it runs in **late-load** mode, a reboot clears the active root state without leaving `/system` or boot partitions modified.
 
 ### 1. Prerequisites
-- **Shizuku** (e.g. [`Shizuku-Next`](https://github.com/rushiranpise/Shizuku-Next)) started via **Wireless Debugging** (or ADB) — ExtractKit uses the `uid=2000` shell to push and execute the selected exploit chain, then hands off to `ek_finalize.sh` to load KernelSU and restore `SELinux: Enforcing`.
+- **Developer Options & Wireless Debugging:** Enable **Developer Options** (tap Build number / OS version 7 times in Settings), turn on **Wireless Debugging** (keep Wi-Fi connected).
+- **Shizuku** (e.g. [`Shizuku-Next`](https://github.com/rushiranpise/Shizuku-Next)): Pair with Wireless Debugging and start it — ExtractKit uses this `uid=2000` shell to push and execute the selected exploit chain, then hands off to `ek_finalize.sh` to load KernelSU and restore `SELinux: Enforcing`.
 - **KernelSU** app installed so ExtractKit can locate and load its module/manager.
+- **Note on `boot.img` for calibration:** ExtractKit's built-in `找包` (firmware finder) only indexes **Honor** kernels. On Xiaomi or other brands, download the exact stock firmware matching your build number (e.g., `OS4.0.9.0.XOAEUXM`), extract `boot.img` (e.g. with `payload-dumper-go` if it's an OTA zip), and import it under the **`标定`** tab. *(Don't import a full OTA zip, `recovery.img`, or `vendor_boot.img`.)*
 
 ### 2. Kernel Calibration (`标定` / `内核适配`)
 Before running an exploit chain, ExtractKit profiles your exact kernel (`6.6.118-android15-8-g0908354dac1b-ab16143355-4k` on Xiaomi 15 Ultra `25010PN30G`) — using the stock `boot.img`/`Image` (or via its `找包` / firmware finder tab) to extract symbol addresses, BTF struct offsets, and layout data so **`内核适配`** shows **`已适配`** (calibrated).
@@ -79,7 +81,18 @@ Different kernel builds patch different vulnerabilities, so it often takes tryin
 
 Tap **`开始提权`** (Start privilege escalation). Once it succeeds, the top card switches to **`已提权`** (*`su 可用，点这里打开管理器`*), and **KernelSU** opens in **`Working [Jailbreak mode]`**.
 
-*(After any **full reboot**, you simply re-run ExtractKit to regain Jailbreak root — your KernelSU modules remain saved in `/data/adb/`.)*
+> [!TIP]
+> If a CVE chain causes a **panic / reboot**, don't worry — that's normal when probing kernels. Just let the phone boot back up, restart **Shizuku**, and try the next CVE chain.
+
+### Recovery After Any Full Reboot (Nothing Is Lost)
+Your KernelSU modules and HMA config stay saved in `/data/adb/` and app data:
+1. Start **Shizuku-Next** (via Wireless Debugging).
+2. Open **ExtractKit** and tap **`开始提权`** (same `CVE-2026-97935` + `kopatch → finit_module` + `手动 · KernelSU`).
+3. If Zygisk/Vector hooks aren't active yet, do **one Soft Restart** in KernelSU. *(You do **not** need to re-flash modules or redo `HideKSU`.)*
+
+### How to Undo Everything
+- **Temporary off:** Just do a normal **full reboot** — Jailbreak root vanishes immediately.
+- **Full cleanup:** While rooted, uninstall **Vector** and **Zygisk Next** in **KernelSU → Module**, then reboot and uninstall the apps normally.
 
 ---
 
@@ -119,7 +132,7 @@ Download the official releases and verify their SHA256 hashes:
 ### Verify Installation
 - In **KernelSU → Module**:
   - **Zygisk Next** shows: `[✅zygote, Root: ✅KernelSU (32767), ZL]`
-  - **Vector** is active; tap **Action** (or tap the **Vector loaded** notification) to open Vector Manager.
+  - **Vector** has no app-drawer icon (it's a parasitic manager). Tap **Action** on Vector in KernelSU (or tap the **`Vector loaded`** notification) to open **Vector Manager**.
 - In **Vector Manager → Home**: status should show **Active** (`2.2 (3080) · API 102`).
 
 ---
