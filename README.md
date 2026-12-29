@@ -52,10 +52,14 @@ Instead of unlocking the bootloader or flashing a patched `boot.img`, root is ob
 > [!WARNING]
 > Kernel exploits directly manipulate live kernel memory. Wrong offsets or an incompatible CVE chain can trigger a kernel panic (reboot) or instability. Because it runs in **late-load** mode, a reboot clears the active root state without leaving `/system` or boot partitions modified.
 
-### 1. Kernel Calibration (`标定` / `内核适配`)
+### 1. Prerequisites
+- **Shizuku** (e.g. [`Shizuku-Next`](https://github.com/rushiranpise/Shizuku-Next)) started via **Wireless Debugging** (or ADB) — ExtractKit uses the `uid=2000` shell to push and execute the selected exploit chain, then hands off to `ek_finalize.sh` to load KernelSU and restore `SELinux: Enforcing`.
+- **KernelSU** app installed so ExtractKit can locate and load its module/manager.
+
+### 2. Kernel Calibration (`标定` / `内核适配`)
 Before running an exploit chain, ExtractKit profiles your exact kernel (`6.6.118-android15-8-g0908354dac1b-ab16143355-4k` on Xiaomi 15 Ultra `25010PN30G`) — using the stock `boot.img`/`Image` (or via its `找包` / firmware finder tab) to extract symbol addresses, BTF struct offsets, and layout data so **`内核适配`** shows **`已适配`** (calibrated).
 
-### 2. Choosing a Working CVE Chain (`执行链路`)
+### 3. Choosing a Working CVE Chain (`执行链路`)
 Different kernel builds patch different vulnerabilities, so it often takes trying several chains to find one that works cleanly without panicking. Here are the **6 exploit chains** in this ExtractKit build:
 
 | CVE | Mechanism (from ExtractKit UI) | Status on This Build |
@@ -67,7 +71,7 @@ Different kernel builds patch different vulnerabilities, so it often takes tryin
 | `CVE-2026-98260` | POSIX timer UAF · fake `k_itimer` `cred` | Alternative |
 | **`CVE-2026-97935`** | **`named-trigger` UAF · arbitrary kernel write `cred`** | **✅ Working** |
 
-### 3. ExtractKit Configuration (Verified Working)
+### 4. ExtractKit Configuration (Verified Working)
 - **执行链路 (Exploit chain):** `CVE-2026-97935`
 - **更换装载器 (Loader):** `kopatch → finit_module`
 - **安全模式 (Safe mode):** `已有模块保持启用` *(keep existing modules enabled)*
