@@ -56,10 +56,10 @@ Instead of unlocking the bootloader or flashing a patched `boot.img`, root is ob
 - **Developer Options & Wireless Debugging:** Enable **Developer Options** (tap Build number / OS version 7 times in Settings), turn on **Wireless Debugging** (keep Wi-Fi connected).
 - **Shizuku** (e.g. [`Shizuku-Next`](https://github.com/rushiranpise/Shizuku-Next)): Pair with Wireless Debugging and start it — ExtractKit uses this `uid=2000` shell to push and execute the selected exploit chain, then hands off to `ek_finalize.sh` to load KernelSU and restore `SELinux: Enforcing`.
 - **KernelSU** app installed so ExtractKit can locate and load its module/manager.
-- **Note on `boot.img` for calibration:** ExtractKit's built-in `找包` (firmware finder) only indexes **Honor** kernels. On Xiaomi or other brands, download the exact stock firmware matching your build number (e.g., `OS4.0.9.0.XOAEUXM`), extract `boot.img` (e.g. with `payload-dumper-go` if it's an OTA zip), and import it under the **`标定`** tab. *(Don't import a full OTA zip, `recovery.img`, or `vendor_boot.img`.)*
+- **No `boot.img` needed for supported kernels:** ExtractKit includes built-in profiles. Just check **`内核适配`** — if it already says **`已适配`**, you can skip straight to trying the CVE chains. *(Only use **`标定`** with a stock `boot.img` if your kernel isn't already calibrated.)*
 
-### 2. Kernel Calibration (`标定` / `内核适配`)
-Before running an exploit chain, ExtractKit profiles your exact kernel (`6.6.118-android15-8-g0908354dac1b-ab16143355-4k` on Xiaomi 15 Ultra `25010PN30G`) — using the stock `boot.img`/`Image` (or via its `找包` / firmware finder tab) to extract symbol addresses, BTF struct offsets, and layout data so **`内核适配`** shows **`已适配`** (calibrated).
+### 2. Kernel Adaptation (`内核适配`)
+ExtractKit ships with built-in kernel profiles — on this Xiaomi 15 Ultra (`6.6.118-android15-8-g0908354dac1b-ab16143355-4k`), **`内核适配`** already showed **`已适配`** out of the box with no manual `boot.img` calibration needed. *(If your device isn't pre-adapted, import its matching stock `boot.img` under the **`标定`** tab — note that `找包` only indexes Honor kernels.)*
 
 ### 3. Choosing a Working CVE Chain (`执行链路`)
 Different kernel builds patch different vulnerabilities, so it often takes trying several chains to find one that works cleanly without panicking. Here are the **6 exploit chains** in this ExtractKit build:
