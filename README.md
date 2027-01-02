@@ -242,6 +242,7 @@ With this setup in place, the phone doubles as a self-contained mobile dev & aut
 | Project | Official Repository | Purpose |
 | --- | --- | --- |
 | **ExtractKit** | [`Subtle-profound/ExtractKit`](https://github.com/Subtle-profound/ExtractKit) | On-device ARM64 kernel calibration & late-load exploit chains |
+| **ExtractKit (English UI fork)** | [`mihai2mn/ExtractKit`](https://github.com/mihai2mn/ExtractKit) | English-translated UI fork (engines/scripts untouched, all 490 tests passing) |
 | **KernelSU** | [`tiann/KernelSU`](https://github.com/tiann/KernelSU) | Kernel-based root manager (`Working [Jailbreak mode]`) |
 | **Zygisk Next** | [`Dr-TSNG/ZygiskNext`](https://github.com/Dr-TSNG/ZygiskNext) | Standalone Zygisk implementation for KernelSU (Android 17 QPR3) |
 | **Vector** | [`JingMatrix/Vector`](https://github.com/JingMatrix/Vector) | Modern LSPosed successor (libxposed API 102, Android 8.1–17) |
